@@ -41,4 +41,4 @@ setInterval(() => {
     if (canMove(o.status, next)) db.prepare('UPDATE orders SET status=? WHERE id=?').run(next, o.id);
   }
 }, 20_000).unref();
-server.listen(Number(process.env.PORT ?? 3000), '127.0.0.1', () => console.log('Open http://localhost:' + (server.address() as any).port));
+server.listen(Number(process.env.PORT ?? 3000), process.env.HOST ??'127.0.0.1', () => console.log('Open http://localhost:' + (server.address() as any).port));
