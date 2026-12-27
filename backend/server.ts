@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { chat, createUser, db, login, tools, userFor } from './core.ts';
 import { canMove, STATUSES } from './guardrails.ts';
 
+try { createUser({ diet: 'veg', allergens: [], city: 'Bengaluru', budget: 500 }, 'demo@example.com', 'demo-pass-123'); } catch {}
 export const server = createServer(async (req, res) => {
   const send = (code: number, v?: unknown) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(v === undefined ? '' : JSON.stringify(v)); };
   try {
