@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"start":"node --experimental-strip-types backend/server.ts","eval":"node --experimental-strip-types scripts/run-evals.ts","test":"node --experimental-strip-types --test tests/*.test.ts"}}
