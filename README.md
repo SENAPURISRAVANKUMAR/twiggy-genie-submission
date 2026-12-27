@@ -23,3 +23,24 @@ Replies with a diet or allergen violation: 0. With a budget violation: 0. Orders
 Average tool calls: 0.88. Average latency: 32.0 ms.
 Model cost: none (no language model is used).
 Partial prototype: single-turn checks of a rule-based chat, not end-to-end runs through MCP. The success rate excludes the unscored intents.
+## Live demo
+https://twiggy-genie-submission.onrender.com
+The free server sleeps when idle, so the first visit can take about a minute.
+
+## Setup
+Node 22.13+. Run `npm start`. Settings are optional environment variables, listed in .env.example (the file is not loaded automatically).
+
+## Test login
+demo@example.com / demo-pass-123
+
+## Test token
+POST /api/eval/token with {"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}
+Use the returned token as a Bearer token at /mcp.
+
+## Feature status
+Working: signup/login, cart, confirmed ordering, diet and allergen blocking, basic /mcp.
+Partial: search filters, evals, chat (fixed phrases).
+Missing: LLM agent, official MCP SDK, profile editing, delivery address.
+
+## AI usage log
+Claude generated the code, tests and documentation, and guided the upload and deployment. I ran the app, made the GitHub edits and deployed it on Render.
