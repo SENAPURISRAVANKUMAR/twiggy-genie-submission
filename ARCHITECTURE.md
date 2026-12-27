@@ -11,3 +11,26 @@ The chat endpoint and /mcp call the same tool functions, so both obey the same r
 - Prompt injection: restaurant descriptions are stored but never returned by tools or interpreted.
 - Simulator: the server advances each active order one status every 20 seconds.
 - Evaluation: scripts/run-evals.ts, results in EVALUATION.md.
+
+
+## Diagram
+```mermaid
+flowchart LR
+  Browser --> Server
+  MCPClient --> Server
+  Server --> Tools
+  Tools --> Guardrails
+  Tools --> SQLite
+```
+
+## Data model
+- users: login, diet, allergens, city, budget, pending confirmation
+- tokens: hashed bearer tokens, linked to users
+- restaurants and dishes: imported from the dataset
+- cart: user, dish, quantity
+- orders: user, items, total, status
+
+## Trade-offs
+- SQLite and no packages keep setup simple, but data can be lost on restart or redeploy.
+- Rule-based chat is predictable but understands only a few phrasings.
+- A hand-written MCP handler is small but not verified with a real MCP client.
